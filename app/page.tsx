@@ -50,6 +50,8 @@ interface HistoricalPoint {
   conductivity: number;
   turbidity: number;
   temperature: number;
+  rssi?: number | null;
+  snr?: number | null;
 }
 
 // Interval polling (fetch ulang) per rentang waktu — makin kecil rentangnya, makin sering di-fetch
@@ -202,6 +204,8 @@ function Dashboard() {
     "Total Dissolved Solids (ppm)",
     "Turbidity (NTU)",
     "Temperature (°C)",
+    "RSSI (dBm)",
+    "SNR (dB)",
   ];
 
   const reportRows = () =>
@@ -212,6 +216,8 @@ function Dashboard() {
       p.conductivity,
       p.turbidity,
       p.temperature,
+      p.rssi,
+      p.snr,
     ]);
 
   const fileStamp = () => {
@@ -256,6 +262,8 @@ function Dashboard() {
       num(r[3] as number),
       num(r[4] as number),
       num(r[5] as number),
+      num(r[6] as number),
+      num(r[7] as number),
     ]);
 
     // "\uFEFF" = BOM supaya Excel membaca UTF-8 dengan benar
@@ -267,7 +275,7 @@ function Dashboard() {
   // --- Excel (.xlsx): angka & waktu tersimpan sebagai angka/tanggal sungguhan, tidak bergantung pengaturan wilayah ---
   const handleDownloadXlsx = () => {
     if (historicalData.length === 0) return;
-    const bytes = buildXlsx(REPORT_HEADER, reportRows(), [20, 24, 8, 30, 16, 18]);
+    const bytes = buildXlsx(REPORT_HEADER, reportRows(), [20, 24, 8, 30, 16, 18, 12, 12]);
     saveBlob(
       new Blob([bytes as BlobPart], {
         type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
