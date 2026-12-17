@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Water Quality Monitoring System
 
-## Getting Started
+Dashboard web untuk memantau kualitas air Danau Toba, Sumatera Utara, berdasarkan data sensor dari buoy (pelampung).
 
-First, run the development server:
+![Tampilan dashboard Water Quality Monitoring System](public/dashboard.jpeg)
+
+## Fitur
+
+- **Data real-time:** oksigen terlarut (DO), pH, total padatan terlarut (TDS), kekeruhan, dan suhu air, masing-masing dengan indikator status.
+- **Grafik riwayat:** perubahan setiap parameter dari waktu ke waktu.
+- **Unduh laporan:** PDF (mingguan, bulanan, tahunan), Excel (.xlsx), dan CSV.
+- **Lokasi perangkat:** posisi buoy pada peta (Leaflet dan OpenStreetMap).
+- **Status LoRa:** RSSI, SNR, dan packet loss.
+- **Peringatan data:** pemberitahuan saat tidak ada data baru dari buoy.
+- **Dua bahasa (EN/ID)** dan **mode gelap**.
+
+## Teknologi
+
+- [Next.js](https://nextjs.org)
+- [Leaflet](https://leafletjs.com) dan [OpenStreetMap](https://www.openstreetmap.org)
+- LoRa untuk komunikasi perangkat
+
+## Menjalankan di Komputer Lokal
+
+Pastikan Node.js (versi LTS) dan Git sudah terpasang.
 
 ```bash
+git clone https://github.com/rekadina/monitoring-air-danau.git
+cd monitoring-air-danau
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Buka http://localhost:3000 di browser.
